@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Pop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- UI Overlay -->
+        <div id="ui-layer">
+            <!-- Start Screen -->
+            <div id="start-screen" class="screen active">
+                <h1 class="title">Bubble Pop</h1>
+                <p class="subtitle">プチプチしよう！</p>
+                <div class="mode-select">
+                    <button class="btn mode-btn" data-mode="unlimited">無制限</button>
+                    <button class="btn mode-btn" data-mode="60">1分間</button>
+                    <button class="btn mode-btn" data-mode="180">3分間</button>
+                    <button class="btn mode-btn" data-mode="300">5分間</button>
+                </div>
+            </div>
+
+            <!-- Game HUD -->
+            <div id="hud" class="hidden">
+                <div class="score-board">
+                    <span class="label">SCORE</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="timer-board hidden" id="timer-container">
+                    <span class="label">TIME</span>
+                    <span id="timer">00:00</span>
+                </div>
+                <button id="end-btn" class="btn small-btn">終了</button>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="game-over-screen" class="screen hidden">
+                <h2 class="title">Time's Up!</h2>
+                <div class="result">
+                    <span class="label">Final Score</span>
+                    <span id="final-score" class="big-score">0</span>
+                </div>
+                <div class="actions">
+                    <button id="retry-btn" class="btn">もう一度</button>
+                    <button id="menu-btn" class="btn secondary">メニューへ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bubble Layer -->
+        <div id="bubble-layer"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
